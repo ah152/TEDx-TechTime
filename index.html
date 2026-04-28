@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TechTime | منصة المشاريع الرقمية - TEDx UOT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://unpkg.com/dexie@3.2.4/dist/dexie.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="toast-msg" id="toastMsg">✓ تم إرسال الطلب</div>
+<div id="websiteModal" class="website-preview-modal">
+    <div class="modal-content">
+        <iframe id="previewIframe" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+    </div>
+    <button class="close-modal" id="closeModalBtn">إغلاق <i class="fas fa-times"></i></button>
+</div>
+
+<div id="infoModal" class="custom-modal">
+    <div class="custom-modal-card">
+        <span class="close-icon" id="closeInfoModalBtn">&times;</span>        
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe6UvPHx8eL33bn0BmIwHkoI7uzsceOBQOWyC9kCKjO8lRaUQ/viewform?embedded=true" 
+                width="100%" 
+                height="500" 
+                frameborder="0" 
+                marginheight="0" 
+                marginwidth="0"
+                style="border-radius: 1rem; background: white;">
+        </iframe>
+        
+        <p style="font-size: 0.7rem; color: #888; margin-top: 1rem;">
+            <i class="fas fa-lock"></i> بياناتك آمنة وستحصل على خصم 20% فور التسجيل
+        </p>
+    </div>
+</div>
+
+<div id="discountModal" class="custom-modal">
+    <div class="custom-modal-card" style="max-width: 500px;">
+        <span class="close-icon" id="closeDiscountModalBtn">&times;</span>
+        <i class="fas fa-trophy" style="font-size: 2.5rem; color: #F97316;"></i>
+        <h2>🎉 مبروك! 🎉</h2>
+        <div class="discount-card">
+            <p style="font-size: 1.2rem;">لقد حصلت على <strong style="color: #EA580C; font-size: 1.5rem;">20% خصم</strong> من <strong>TechTime</strong></p>
+            <div class="discount-code-wrapper">
+                <span class="discount-code" id="discountCode">TEDx-TechTime20</span>
+                <button class="btn-copy" id="copyDiscountBtn">
+                    <i class="fas fa-copy"></i> نسخ
+                </button>
+            </div>
+            <p>استخدم الكود عند إتمام طلبك للحصول على الخصم.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #666;">
+                <i class="fas fa-clock"></i> عرض حصري لمتابعي TEDx UOT
+            </p>
+            <button id="closeDiscountOkBtn" class="btn-outline" style="margin-top: 1rem;">حسناً</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="logos-header">
+        <div class="logo-card-primary">
+            <img src="Logo_WB.png" class="logo-img-primary" alt="TechTime Logo" onerror="this.src='https://placehold.co/200x200/F97316/white?text=TechTime'">
+            <div class="logo-info-primary">
+                <h3>TechTime</h3>
+                <p>وقت التكنولوجيا</p>
+            </div>
+        </div>
+        <div class="logos-secondary">
+            <div class="logo-card-mini"><img src="comm.png" class="logo-img-mini" alt="CMC" onerror="this.src='https://placehold.co/200x200/EA580C/white?text=CMC'"></div>
+            <div class="logo-card-mini"><img src="microsoft.png" class="logo-img-mini" alt="Microsoft" onerror="this.src='https://placehold.co/200x200/FF8C42/white?text=Azure'"></div>
+            <div class="logo-card-mini"><img src="google.png" class="logo-img-mini" alt="Google" onerror="this.src='https://placehold.co/200x200/FF8C42/white?text=Google'"></div>
+            <div class="logo-card-mini"><img src="odoo.png" class="logo-img-mini" alt="Odoo" onerror="this.src='https://placehold.co/200x200/F97316/white?text=Odoo'"></div>
+        </div>
+    </div>
+
+    <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+        <div class="badge-event" style="margin-bottom: 1rem;"><i class="fas fa-microphone-alt"></i> TEDx UOT · بالتعاون مع <strong style="color:#F97316">TechTime</strong></div>
+        <h1>أطلق مشروعك الرقمي</h1>
+        <p style="font-size: 1.2rem; margin: 0.8rem 0 1.5rem 0; color:#4a3727;">نطاق احترافي، استضافة سريعة، وبريد إلكتروني يعزز هويتك.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+            <button class="btn-primary" id="heroCtaBtn">احصل على الخصم الآن <i class="fas fa-gift"></i></button>
+            <span class="btn-outline" id="viewOffersBtn" style="cursor:pointer;">اكتشف العروض <i class="fas fa-eye"></i></span>
+        </div>
+    </div>
+
+    <div class="glass-card" style="padding: 1.8rem; margin-bottom: 2rem;">
+        <h2 style="margin-bottom: 0.5rem;"><i class="fas fa-chart-line"></i> نوع النشاط التجاري</h2>
+        <p style="margin-bottom: 1.2rem; color:#6b4c34;">اختر التصنيف المناسب لتحصل على اقتراحات للنطاق والبريد الإلكتروني</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.8rem;">
+            <button class="category-btn" data-cat="مقاولات وهندسة">🏗️ مقاولات وهندسة</button>
+            <button class="category-btn" data-cat="التجارة الإلكترونية والمتاجر">🛍️ متاجر وتجارة إلكترونية</button>
+            <button class="category-btn" data-cat="الخدمات الطبية والعيادات">🏥 عيادات وخدمات طبية</button>
+            <button class="category-btn" data-cat="التعليم والتدريب">📚 تعليم وتدريب</button>
+            <button class="category-btn" data-cat="مشروع خاص">✨ مشروع خاص</button>
+        </div>
+        <div style="margin: 1.5rem 0 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color:#3b2c1d;"><i class="fas fa-tag"></i> اسم المشروع (بالإنجليزية):</label>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <input type="text" id="projectNameInput" class="form-input" style="flex: 2;" placeholder="مثال: mybusiness" dir="ltr">
+                <button id="generateBtn" class="btn-primary" style="padding: 0.9rem 1.8rem;">توليد الاقتراحات <i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+        <div id="suggestionsArea">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fas fa-lightbulb"></i> الاقتراحات حسب النشاط:</h3>
+            <div id="suggestionsList" class="suggestions-grid"><div class="empty-state">📌 اختر التصنيف من الأعلى واكتب اسم المشروع</div></div>
+        </div>
+        <div id="realExamplesArea" style="margin-top: 1.5rem; display: none;">
+            <h4 style="font-size: 1rem;"><i class="fas fa-globe"></i> نماذج مواقع لمشاريع مشابهة <span id="matchedCategoryName"></span>:</h4>
+            <div id="realExamplesList" class="examples-gallery"></div>
+            <p style="font-size: 0.7rem; margin-top: 8px; opacity: 0.6;">🔍 اضغط على أي نموذج لمعاينة الموقع</p>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+        <h4><span><i class="fas fa-lock"></i> لوحة تحكم TechTime (البيانات المسجلة) <span id="adminCount"></span></span>
+        <button id="exportExcelBtn" class="btn-excel"><i class="fas fa-file-excel"></i> تحميل كملف Excel</button></h4>
+        <div style="overflow-x: auto;">
+            <table id="adminTable"><thead><tr><th>#</th><th>الاسم</th><th>رقم الهاتف</th><th>تاريخ التسجيل</th></tr></thead><tbody id="adminTableBody"></tbody></table>
+        </div>
+        <p style="font-size: 11px; margin-top: 10px;">* البيانات محفوظة محلياً في متصفحك (IndexedDB). اضغط على زر Excel لتحميلها.</p>
+    </div>
+
+    <footer class="glass-card" style="padding: 1.5rem; margin-top: 1rem;">
+        <div class="flex-between">
+            <div><h3 style="font-size: 1.6rem; background: linear-gradient(135deg,#EA580C,#F97316); background-clip:text; -webkit-background-clip:text; color:transparent;">TechTime</h3><p style="font-size: 0.8rem;">وقت التكنولوجيا · للحلول الرقمية</p></div>
+            <div>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/share/1FjsnetwY7/?mibextid=wwXIfr" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/tech-time/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/techtime.me/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p style="margin-top: 8px; font-size: 0.7rem;">©️ 2026 TechTime · دعم ريادة الأعمال</p>
+            </div>
+        </div>
+    </footer>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
